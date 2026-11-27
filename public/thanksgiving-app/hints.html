@@ -71,6 +71,12 @@
 
     .intro h2 { margin: 0 0 6px; font-size: 1.35rem; color: var(--gold); letter-spacing: .04em; }
     .intro p { margin: 0; line-height: 1.6; }
+    .brief summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    .brief summary::-webkit-details-marker { display: none; }
+    .brief summary h2 { margin: 0; }
+    .brief summary::after { content: "▾"; color: var(--gold); transition: transform .2s; }
+    .brief[open] summary::after { transform: rotate(180deg); }
+    .brief[open] summary { margin-bottom: 10px; }
     .target { display: flex; gap: 14px; align-items: center; }
     .target img {
       width: 128px; height: 128px; object-fit: cover; flex: none;
@@ -219,10 +225,10 @@
 
     <div class="layout">
       <aside>
-        <section class="card brief" id="brief" hidden>
-          <h2 data-i18n="briefTitle"></h2>
+        <details class="card brief" id="brief" hidden>
+          <summary><h2 data-i18n="briefTitle"></h2></summary>
           <ul id="briefList"></ul>
-        </section>
+        </details>
       </aside>
 
       <div>
