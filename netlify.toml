@@ -1,3 +1,10 @@
 [context.deploy-preview]
   command = "yarn generate"
   publish = "dist"
+
+[[redirects]]
+  from = "/h"
+  to = "/thanksgiving-app/hints.html"
+  status = 200
+  # Nuxt's catch-all would otherwise shadow /h under netlify dev.
+  force = true

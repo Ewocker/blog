@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#1e0e0b" />
+  <title>🤫 情報釋出</title>
+  <style>
+    :root {
+      --bg: #1e0e0b;
+      --bg2: #2b1310;
+      --panel: #361a14;
+      --panel-new: #4a2512;
+      --ink: #f6ead3;
+      --muted: #c4a98a;
+      --line: #5a3122;
+      --pumpkin: #e8772e;
+      --gold: #e9b949;
+      --stamp: #e0503f;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
+        "Noto Sans TC", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    body { background: radial-gradient(ellipse at top, var(--bg2) 0%, var(--bg) 60%) fixed; min-height: 100vh; }
+
+    .secret {
+      background: repeating-linear-gradient(-45deg, #7a1d16 0 14px, #6a1812 14px 28px);
+      border-bottom: 2px solid var(--stamp);
+      color: #fff3e6; text-align: center; padding: 10px 12px;
+      font-weight: 800; letter-spacing: .04em;
+    }
+    .secret .zh { font-size: 1.05rem; }
+    .secret .en { font-size: .78rem; opacity: .85; text-transform: uppercase; letter-spacing: .18em; }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px calc(48px + env(safe-area-inset-bottom)); }
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    h1 { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: .02em; }
+    h1 small { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); letter-spacing: .08em; }
+    .stamp {
+      flex: none; border: 2px solid var(--stamp); color: var(--stamp);
+      padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 800;
+      letter-spacing: .2em; transform: rotate(-6deg);
+    }
+    .tools { display: flex; align-items: center; gap: 12px; flex: none; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel); }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 4px 10px; font: inherit; font-size: .8rem; font-weight: 700;
+    }
+    .seg button.active { background: var(--pumpkin); color: #2a1105; }
+    .preview {
+      display: none; margin-top: 10px; padding: 6px 10px; border-radius: 8px;
+      background: #4a1a14; color: #ffc2b4; font-size: .85rem;
+    }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px; margin: 16px 0;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; color: var(--gold); letter-spacing: .08em; }
+
+    .target { display: flex; gap: 14px; align-items: center; }
+    .target img {
+      width: 128px; height: 128px; object-fit: cover; flex: none;
+      border-radius: 12px; border: 2px solid var(--gold);
+    }
+    .target .cap { font-size: 1.2rem; font-weight: 800; }
+    .target .cap small { display: block; font-size: .85rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
+
+    .status { text-align: center; }
+    .status .label { color: var(--muted); font-size: .95rem; }
+    .status .countdown {
+      font-variant-numeric: tabular-nums; font-size: 3rem; font-weight: 800;
+      color: var(--pumpkin); line-height: 1.1; margin: 6px 0 2px;
+    }
+    .status .sub { color: var(--muted); font-size: .9rem; }
+    .status .msg { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+    .clock { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+    .clock span { color: var(--muted); font-size: .85rem; }
+    .clock b { font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 800; color: var(--ink); letter-spacing: .04em; }
+    .progress { margin-top: 14px; }
+    .progress .row { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+    .progress .row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .bar { height: 8px; border-radius: 999px; background: #22100c; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pumpkin), var(--gold)); transition: width .4s; }
+
+    .brief ul { margin: 0; padding: 0; list-style: none; }
+    .brief li { display: flex; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); }
+    .brief li:first-child { border-top: 0; padding-top: 0; }
+    .brief li .ic { flex: none; width: 1.5em; text-align: center; }
+    .brief b { color: var(--gold); font-variant-numeric: tabular-nums; }
+
+    .batch { margin-bottom: 18px; }
+    .batch-head {
+      display: flex; align-items: center; gap: 10px; margin: 0 0 8px;
+      color: var(--muted); font-size: .9rem; font-weight: 700; letter-spacing: .05em;
+    }
+    .batch-head .time { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .badge {
+      background: var(--pumpkin); color: #2a1105; border-radius: 999px;
+      padding: 1px 8px; font-size: .72rem; font-weight: 800;
+    }
+    .hint {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 10px; font-size: 1.15rem;
+    }
+    .hint .id { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .1em; display: block; margin-bottom: 2px; }
+    .hint .tag { margin-left: 8px; color: var(--gold); letter-spacing: 0; }
+    .batch.latest .hint { background: var(--panel-new); border-color: var(--pumpkin); }
+    .challenge {
+      background: linear-gradient(135deg, #4a3a12, #3a2410); border: 2px solid var(--gold);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; font-size: 1.15rem;
+    }
+    .challenge .head { display: block; color: var(--gold); font-size: .8rem; font-weight: 800; letter-spacing: .08em; margin-bottom: 4px; }
+    .challenge .reward { display: block; color: var(--muted); font-size: .85rem; margin-top: 6px; }
+    .hint.locked .clue { display: block; font-size: 1rem; }
+    .scrambled {
+      display: block; margin-top: 6px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 1.9rem; font-weight: 800; letter-spacing: .35em; color: var(--gold); word-break: break-all;
+    }
+    .unlock { display: flex; gap: 8px; margin-top: 10px; }
+    .unlock input {
+      flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; font: inherit; font-size: 1rem;
+      background: #22100c; color: var(--ink); border: 1px solid var(--line);
+    }
+    .unlock input:focus { outline: none; border-color: var(--gold); }
+    .unlock button {
+      flex: none; padding: 8px 14px; border-radius: 10px; border: 0; cursor: pointer;
+      font: inherit; font-size: .95rem; font-weight: 800; background: var(--gold); color: #2a1105;
+    }
+    .unlock button:disabled { opacity: .6; cursor: default; }
+    .unlock-msg { display: block; min-height: 1.2em; margin-top: 6px; font-size: .85rem; color: #ffb4a8; }
+    .shake { animation: shake .4s; }
+    @keyframes shake {
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .section-title { margin: 22px 0 10px; font-size: 1rem; color: var(--gold); letter-spacing: .08em; }
+    .empty { color: var(--muted); text-align: center; padding: 18px 0; }
+    .err { display: none; color: #ffc2b4; text-align: center; font-size: .85rem; margin-top: 8px; }
+    footer { color: var(--muted); text-align: center; font-size: .75rem; margin-top: 28px; }
+
+    .stamp { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .debug { border: 2px dashed var(--stamp); background: #22100c; font-size: .9rem; }
+    .debug h2 { color: var(--stamp); }
+    .debug h3 { margin: 14px 0 6px; font-size: .9rem; color: var(--gold); }
+    .debug b { color: var(--gold); font-variant-numeric: tabular-nums; }
+    .dbg-need { color: #ffb4a8; font-weight: 700; }
+    .dbg-budget { line-height: 1.7; }
+    .dbg-ok { margin-top: 6px; font-weight: 800; }
+    .dbg-ok.bad { color: #ff8a7a; }
+    .dbg-slot { border-top: 1px dashed var(--line); padding: 8px 0; }
+    .dbg-slot-head { font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+    .dbg-slot:not(.done) .dbg-slot-head { color: var(--muted); }
+    .dbg-item { padding: 6px 10px; margin: 4px 0; border-radius: 8px; background: var(--panel); }
+    .dbg-challenge { border: 1px solid var(--gold); }
+    .dbg-id { color: var(--muted); font-size: .75rem; font-weight: 700; }
+    .dbg-lock { color: var(--gold); font-weight: 800; font-size: 1.05rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .hint .lockans { display: block; color: var(--gold); font-weight: 800; letter-spacing: .05em; margin-bottom: 2px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .host-empty { color: var(--muted); font-style: italic; }
+    .pending { margin-left: 8px; color: #ffb4a8; letter-spacing: 0; font-weight: 700; }
+    .future .hint, .future .challenge { border-style: dashed; }
+
+    /* TV / large screens: big type, side column for briefing */
+    @media (min-width: 1200px) {
+      html, body { font-size: 24px; }
+      .secret .zh { font-size: 1.2rem; }
+      .wrap { max-width: 1600px; padding: 28px 48px; }
+      .layout { display: grid; grid-template-columns: 1fr 2fr; gap: 0 40px; align-items: start; }
+      .target img { width: 180px; height: 180px; }
+      .status .countdown { font-size: 4.5rem; }
+      .clock b { font-size: 3rem; }
+      .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="secret">
+    <div class="zh">🤫 絕對機密 · 不要分享給任何人</div>
+    <div class="en">Top secret - do not share</div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <h1><span data-i18n="title"></span> <small data-i18n="subtitle"></small></h1>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-lang="zh">中</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <span class="stamp" data-i18n="stamp"></span>
+      </div>
+    </header>
+    <div class="preview" id="preview" data-i18n="preview"></div>
+    <section class="card debug" id="debug" hidden></section>
+
+    <section class="card brief" id="brief" hidden>
+      <h2 data-i18n="briefTitle"></h2>
+      <ul id="briefList"></ul>
+    </section>
+
+    <div class="layout">
+      <aside>
+        <section class="card target">
+          <img src="/thanksgiving-app/tree.jpg" id="treeImg" width="564" height="576" />
+          <div class="cap"><span data-i18n="treeCaption"></span><small data-i18n="treeDetail"></small></div>
+        </section>
+
+      </aside>
+
+      <div>
+        <section class="card status" id="status-card">
+          <div class="clock"><span data-i18n="nowLabel"></span><b id="clockTime">--:--:--</b></div>
+          <div id="status"><div class="label" data-i18n="connecting"></div></div>
+          <div class="progress" id="progress" hidden>
+            <div class="row"><span data-i18n="progressLabel"></span><b id="progressText"></b></div>
+            <div class="bar"><i id="progressBar"></i></div>
+          </div>
+        </section>
+        <div class="err" id="err" data-i18n="error"></div>
+
+        <h2 class="section-title" id="listTitle"></h2>
+        <main class="list" id="list"></main>
+      </div>
+    </div>
+
+    <footer id="footer"></footer>
+  </div>
+
+  <script>
+    (function () {
+      // Arrays inside brief items render as highlighted numbers.
+      var I18N = {
+        zh: {
+          htmlLang: "zh-Hant",
+          docTitle: "🤫 情報釋出",
+          title: "🦃 情報釋出",
+          subtitle: "感恩節尋樹行動 🍂",
+          stamp: "機密",
+          preview: "預覽模式 - 時間已模擬",
+          treeAlt: "綠色小聖誕樹，頂端有黃色星星",
+          treeCaption: "要找的就是這個 🎄",
+          treeDetail: "綠色小樹 · 頂端黃色星星",
+          briefTitle: "📋 任務簡報",
+          connecting: "情報連線中…",
+          nowLabel: "🕰 現在時間",
+          progressLabel: "🥧 已釋出",
+          progressValue: function (n, t, cn, ct) { return n + " / " + t + " 則" + (ct ? " · 挑戰 " + cn + " / " + ct : ""); },
+          error: "連線不穩，稍後自動重試",
+          listTitle: "🍂 已釋出情報",
+          listTitleHost: "🛠 全部情報（主人模式）",
+          empty: "目前尚無情報",
+          released: "釋出",
+          latest: "最新",
+          treeTag: function (n) { return n === 2 ? "🌟 BONUS · 🎄×2 · 較難" : "🎄×1"; },
+          challengeHead: "🏆 挑戰",
+          challengeReward: function (n, w) { return "前 " + w + " 位完成並私下找主人者各得 " + n + " 棵 🎄"; },
+          winnersTag: function (w) { return "前 " + w + " 位"; },
+          pending: function (t) { return "未釋出 · " + t; },
+          hostEmpty: "(主人還沒寫這則)",
+          lockLabel: "🔤 重組字母解鎖：",
+          lockPlaceholder: "輸入重組後的英文單字",
+          unlockBtn: "解鎖",
+          unlockWrong: "密語錯誤",
+          unlockError: "連線失敗，請再試一次",
+          next: "下一批情報",
+          before: function (t) { return "尚未開始 - " + t + " 釋出第一批"; },
+          releaseAt: function (t) { return t + " 釋出"; },
+          done: function (t) { return "最後一批已釋出 · " + t + " 開始清點"; },
+          doneSub: "不再有新提示，最後衝刺 🦃",
+          footer: function (m) { return "🦃 閱後請勿外傳 · 情報每 " + m + " 分鐘更新"; },
+          brief: function (i) {
+            return [
+              ["🏠", ["只藏在公共區域：餐廳、客廳、廚房、客用廁所；其他房間不用找"]],
+              ["🍂", ["有些樹就擺在明顯的地方，用眼睛找就好，不用翻箱倒櫃"]],
+              ["🔎", ["其他的要靠提示，可能要稍微翻一翻：一般提示對應 1 棵"]],
+              ["📨", ["提示共 ", [i.totalHints], " 則，", [i.firstReleaseAt.time], " 起每 ", [i.intervalMinutes], " 分鐘釋出 ", [i.hintsPerRelease], " 則"]],
+              ["⏳", ["最後一批提示 ", [i.lastReleaseAt.time], "；", [i.lastReleaseAt.time + "-" + i.countStartsAt.time], " 不再釋出任何提示，最後衝刺"]],
+              ["🌟", ["標 BONUS 的提示比較難，但一次藏了 ", [i.bonusTreesPerHint], " 棵"]],
+              ["🔒", ["BONUS 提示上了鎖：把打亂的感恩節英文單字重組回來即可解鎖（不分大小寫）"]],
+              i.totalChallenges && ["🏆", ["晚上會陸續公開 ", [i.totalChallenges], " 個挑戰"].concat(i.winnersPerChallenge && i.treesPerChallenge ? ["，每個挑戰前 ", [i.winnersPerChallenge], " 位完成者各得 ", [i.treesPerChallenge], " 棵"] : ["，名額與棵數見挑戰卡片"])],
+              i.games && i.games.count && ["🎲", ["今晚 ", [i.games.count], " 個小遊戲，獲勝隊伍每人得 ", [i.games.treesPerWinner], " 棵，由主人頒發；全部算進你的總數"]],
+              ["🥇", [[i.countStartsAt.time], " 開始清點，總數前三名有獎品"]],
+              ["🤫", ["找到就偷偷收進口袋"]]
+            ].filter(Boolean);
+          },
+          dbgTitle: "🛠 主人除錯面板",
+          dbgLoading: "主人資料載入中…",
+          dbgBudget: "樹木預算",
+          dbgTotal: "總數",
+          dbgHidden: "藏在家裡",
+          dbgHinted: "靠提示",
+          dbgScattered: "明顯處散落",
+          dbgChallenges: "挑戰",
+          dbgGames: "小遊戲",
+          dbgReserve: "主人保留",
+          dbgOk: "✅ 預算吻合",
+          dbgBad: function (expr, sum, total) { return "❌ 預算不吻合：" + expr + " = " + sum + "，總數 " + total; },
+          dbgSchedule: "釋出時間表",
+          dbgReleased: "已釋出",
+          dbgPending: "未釋出",
+          dbgHint: "提示"
+        },
+        en: {
+          htmlLang: "en",
+          docTitle: "🤫 Intel Drop",
+          title: "🦃 Intel Drop",
+          subtitle: "Thanksgiving Tree Hunt 🍂",
+          stamp: "CLASSIFIED",
+          preview: "Preview mode - simulated time",
+          treeAlt: "Small green Christmas tree with a yellow star on top",
+          treeCaption: "This is what you're hunting 🎄",
+          treeDetail: "Small green tree · yellow star on top",
+          briefTitle: "📋 Mission Briefing",
+          connecting: "Establishing secure link…",
+          nowLabel: "🕰 Now",
+          progressLabel: "🥧 Released",
+          progressValue: function (n, t, cn, ct) { return n + " / " + t + " hints" + (ct ? " · " + cn + " / " + ct + " challenges" : ""); },
+          error: "Connection unstable, retrying shortly",
+          listTitle: "🍂 Released intel",
+          listTitleHost: "🛠 All intel (host mode)",
+          empty: "No intel released yet",
+          released: "released",
+          latest: "NEW",
+          treeTag: function (n) { return n === 2 ? "🌟 BONUS · 🎄×2 · harder" : "🎄×1"; },
+          challengeHead: "🏆 Challenge",
+          challengeReward: function (n, w) { return "First " + w + " to finish and quietly find the host get " + n + " trees each 🎄"; },
+          winnersTag: function (w) { return "first " + w; },
+          pending: function (t) { return "Not released · " + t; },
+          hostEmpty: "(Host hasn't written this one yet)",
+          lockLabel: "🔤 Unscramble to unlock: ",
+          lockPlaceholder: "Type the unscrambled word",
+          unlockBtn: "Unlock",
+          unlockWrong: "Wrong word, try again",
+          unlockError: "Connection failed, try again",
+          next: "Next intel drop",
+          before: function (t) { return "Not started - first drop at " + t; },
+          releaseAt: function (t) { return "Drops at " + t; },
+          done: function (t) { return "Final drop is out · Count starts at " + t; },
+          doneSub: "No more hints. Final stretch 🦃",
+          footer: function (m) { return "🦃 Burn after reading · New intel every " + m + " min"; },
+          brief: function (i) {
+            return [
+              ["🏠", ["Only in shared spaces: dining room, living room, kitchen and guest bathroom. No other rooms"]],
+              ["🍂", ["Some trees are in plain sight - just look, no need to open drawers or dig through anything"]],
+              ["🔎", ["The rest need the hints and may take a little digging: a regular hint leads to 1 tree"]],
+              ["📨", [[i.totalHints], " hints total: ", [i.hintsPerRelease], " every ", [i.intervalMinutes], " min starting ", [i.firstReleaseAt.time]]],
+              ["⏳", ["Last hints drop at ", [i.lastReleaseAt.time], "; no hints at all from ", [i.lastReleaseAt.time + "-" + i.countStartsAt.time], ", final stretch"]],
+              ["🌟", ["BONUS hints are harder, but each one hides ", [i.bonusTreesPerHint], " trees"]],
+              ["🔒", ["BONUS hints are locked: unscramble the Thanksgiving word to unlock (not case-sensitive)"]],
+              i.totalChallenges && ["🏆", [[i.totalChallenges], " challenges drop through the evening"].concat(i.winnersPerChallenge && i.treesPerChallenge ? ["; the first ", [i.winnersPerChallenge], " to finish each one get ", [i.treesPerChallenge], " trees each"] : ["; see each card for the reward"])],
+              i.games && i.games.count && ["🎲", [[i.games.count], " party games tonight: each winning team member gets ", [i.games.treesPerWinner], " trees from the host, all counting toward your total"]],
+              ["🥇", ["Count starts at ", [i.countStartsAt.time], ". Top 3 totals win prizes"]],
+              ["🤫", ["Pocket them quietly"]]
+            ].filter(Boolean);
+          },
+          dbgTitle: "🛠 Host debug panel",
+          dbgLoading: "Loading host data…",
+          dbgBudget: "Tree budget",
+          dbgTotal: "Total",
+          dbgHidden: "Hidden",
+          dbgHinted: "via hints",
+          dbgScattered: "in plain sight",
+          dbgChallenges: "Challenges",
+          dbgGames: "Games",
+          dbgReserve: "Host reserve",
+          dbgOk: "✅ Budget adds up",
+          dbgBad: function (expr, sum, total) { return "❌ Budget mismatch: " + expr + " = " + sum + " vs total " + total; },
+          dbgSchedule: "Release schedule",
+          dbgReleased: "released",
+          dbgPending: "pending",
+          dbgHint: "Hint"
+        }
+      };
+
+      var TZ = "America/Los_Angeles";
+      var LANG_KEY = "tg-hints-lang";
+      var qs = new URLSearchParams(location.search);
+      var pass = new URLSearchParams();
+      ["at"].forEach(function (k) { if (qs.get(k)) pass.set(k, qs.get(k)); });
+      var passQs = pass.toString() ? "?" + pass.toString() : "";
+      var api = "/api/tg/hints" + passQs;
+      var unlockApi = "/api/tg/unlock" + passQs;
+      var hostApi = "/api/tg/host" + passQs;
+      var UNLOCK_PREFIX = "tg-unlock-";
+
+      function storedLang() { try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; } }
+      function storedUnlock(id) {
+        try { return JSON.parse(localStorage.getItem(UNLOCK_PREFIX + id) || "null"); } catch (e) { return null; }
+      }
+      function saveUnlock(id, body) {
+        try { localStorage.setItem(UNLOCK_PREFIX + id, JSON.stringify({ text: body.text, textEn: body.textEn })); } catch (e) {}
+      }
+      var lang = qs.get("lang") || storedLang() || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+      if (!I18N[lang]) lang = "zh";
+      var T = I18N[lang];
+
+      var statusEl = document.getElementById("status");
+      var listEl = document.getElementById("list");
+      var errEl = document.getElementById("err");
+      var state = null;
+      // Offset between server "now" (possibly simulated) and this device's clock.
+      var skew = 0;
+      var lastRenderKey = "";
+      var briefKey = "";
+      var refetching = false;
+
+      function fmtTime(iso) {
+        return new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso));
+      }
+      var clockFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      var clockEl = document.getElementById("clockTime");
+      // Server-synced (and `at`-simulated) time via skew, so the clock matches the countdown.
+      function renderClock() { clockEl.textContent = clockFmt.format(new Date(Date.now() + skew)); }
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function fmtLeft(ms) {
+        var s = Math.max(0, Math.ceil(ms / 1000));
+        var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+        return (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(sec);
+      }
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function rich(parts) {
+        var span = el("span");
+        parts.forEach(function (p) {
+          span.appendChild(Array.isArray(p) ? el("b", null, String(p[0])) : document.createTextNode(p));
+        });
+        return span;
+      }
+
+      function renderStatic() {
+        document.documentElement.lang = T.htmlLang;
+        document.title = T.docTitle;
+        document.querySelectorAll("[data-i18n]").forEach(function (node) {
+          node.textContent = T[node.getAttribute("data-i18n")];
+        });
+        document.getElementById("treeImg").alt = T.treeAlt;
+        document.getElementById("preview").style.display = qs.get("at") ? "block" : "none";
+        document.querySelectorAll(".seg button").forEach(function (b) {
+          var on = b.getAttribute("data-lang") === lang;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var interval = state && state.info && state.info.intervalMinutes;
+        document.getElementById("footer").textContent = interval ? T.footer(interval) : "";
+        document.getElementById("listTitle").textContent = hostData ? T.listTitleHost : T.listTitle;
+      }
+
+      function renderBrief() {
+        var i = state.info;
+        if (!i) return;
+        var key = lang + JSON.stringify(i);
+        if (key === briefKey) return;
+        briefKey = key;
+        var ul = document.getElementById("briefList");
+        ul.textContent = "";
+        T.brief(i).forEach(function (it) {
+          var li = el("li");
+          li.appendChild(el("span", "ic", it[0]));
+          li.appendChild(rich(it[1]));
+          ul.appendChild(li);
+        });
+        document.getElementById("brief").hidden = false;
+      }
+
+      function renderProgress() {
+        var i = state.info;
+        var total = i ? i.totalHints : 0;
+        if (!total) return;
+        var n = state.released.length;
+        var cn = (state.releasedChallenges || []).length;
+        document.getElementById("progress").hidden = false;
+        document.getElementById("progressText").textContent = T.progressValue(n, total, cn, i.totalChallenges || 0);
+        document.getElementById("progressBar").style.width = Math.min(100, (n / total) * 100) + "%";
+      }
+
+      function localized(o) { return lang === "en" && o.textEn ? o.textEn : o.text; }
+
+      function hintCard(h) {
+        var unlocked = h.locked ? storedUnlock(h.id) : null;
+        var card = el("div", "hint" + (h.locked && !unlocked ? " locked" : ""));
+        var idLine = el("span", "id", h.id);
+        idLine.appendChild(el("span", "tag", T.treeTag(h.trees)));
+        card.appendChild(idLine);
+        if (!h.locked) {
+          card.appendChild(document.createTextNode(localized(h)));
+          return card;
+        }
+        if (unlocked) {
+          card.appendChild(document.createTextNode("🔓 " + localized(unlocked)));
+          return card;
+        }
+        var clue = el("span", "clue", T.lockLabel);
+        clue.appendChild(el("span", "scrambled", h.scrambled));
+        card.appendChild(clue);
+        var form = el("form", "unlock");
+        var input = el("input");
+        input.type = "text";
+        input.autocomplete = "off";
+        input.setAttribute("autocapitalize", "characters");
+        input.placeholder = T.lockPlaceholder;
+        var btn = el("button", null, T.unlockBtn);
+        btn.type = "submit";
+        form.appendChild(input);
+        form.appendChild(btn);
+        var msg = el("span", "unlock-msg");
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (!input.value.trim()) return;
+          btn.disabled = true;
+          msg.textContent = "";
+          fetch(unlockApi, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: h.id, key: input.value })
+          })
+            .then(function (r) {
+              if (!r.ok) throw new Error(r.status);
+              return r.json();
+            })
+            .then(function (body) {
+              if (body.ok) {
+                saveUnlock(h.id, body);
+                lastRenderKey = "";
+                renderList();
+                return;
+              }
+              msg.textContent = T.unlockWrong;
+              card.classList.remove("shake");
+              void card.offsetWidth;
+              card.classList.add("shake");
+            })
+            .catch(function () { msg.textContent = T.unlockError; })
+            .then(function () { btn.disabled = false; });
+        });
+        card.appendChild(form);
+        card.appendChild(msg);
+        return card;
+      }
+
+      function hostHintCard(h) {
+        var card = el("div", "hint");
+        var idLine = el("span", "id", h.id);
+        idLine.appendChild(el("span", "tag", T.treeTag(h.trees)));
+        if (!h.released) idLine.appendChild(el("span", "pending", T.pending(h.slot)));
+        card.appendChild(idLine);
+        if (h.lock) card.appendChild(el("span", "lockans", "🔤 " + h.lock.scrambled + " → " + h.lock.answers.join(" / ")));
+        var text = localized(h);
+        card.appendChild(text ? document.createTextNode(text) : el("span", "host-empty", T.hostEmpty));
+        return card;
+      }
+
+      function challengeCard(c) {
+        var card = el("div", "challenge");
+        var head = el("span", "head", T.challengeHead + " · " + c.id);
+        if (c.released === false) head.appendChild(el("span", "pending", T.pending(c.slot)));
+        card.appendChild(head);
+        card.appendChild(document.createTextNode(localized(c)));
+        card.appendChild(el("span", "reward", T.challengeReward(c.trees, c.winners || 1)));
+        return card;
+      }
+
+      function guestBatches() {
+        var bySlot = {};
+        function slotOf(s) { return bySlot[s] || (bySlot[s] = { slot: s, released: true, hints: [], challenges: [] }); }
+        state.released.forEach(function (h) { slotOf(h.slot).hints.push(h); });
+        (state.releasedChallenges || []).forEach(function (c) { slotOf(c.slot).challenges.push(c); });
+        // API sends newest first (id desc within a slot); show batches newest first, cards in id order.
+        return Object.keys(bySlot).sort().reverse().map(function (s) {
+          var b = bySlot[s];
+          b.hints.reverse();
+          b.challenges.reverse();
+          return b;
+        });
+      }
+
+      function hostBatches(admin) {
+        return admin.schedule.map(function (s) {
+          function tag(x) { return Object.assign({}, x, { slot: s.slot, released: s.released }); }
+          return { slot: s.slot, released: s.released, hints: s.hints.map(tag), challenges: s.challenges.map(tag) };
+        });
+      }
+
+      function renderList() {
+        var admin = hostData;
+        var key = lang + state.phase + (admin
+          ? "H" + JSON.stringify(admin.schedule)
+          : state.released.concat(state.releasedChallenges || []).map(function (x) {
+            return x.id + x.trees + (x.locked ? "L" + x.scrambled + (storedUnlock(x.id) ? "U" : "") : x.text + (x.textEn || ""));
+          }).join("|"));
+        if (key === lastRenderKey) return;
+        lastRenderKey = key;
+        listEl.textContent = "";
+        var batches = admin ? hostBatches(admin) : guestBatches();
+        if (!batches.length) {
+          listEl.appendChild(el("div", "empty", T.empty));
+          return;
+        }
+        var latestSlot = null;
+        batches.forEach(function (b) { if (b.released && (!latestSlot || b.slot > latestSlot)) latestSlot = b.slot; });
+        batches.forEach(function (b) {
+          var isLatest = b.slot === latestSlot;
+          var sec = el("section", "batch" + (isLatest ? " latest" : "") + (b.released ? "" : " future"));
+          var head = el("div", "batch-head");
+          head.appendChild(el("span", "time", b.slot));
+          head.appendChild(el("span", null, b.released ? T.released : "⏳ " + T.dbgPending));
+          if (isLatest && state.phase === "live") head.appendChild(el("span", "badge", T.latest));
+          sec.appendChild(head);
+          b.challenges.forEach(function (c) { sec.appendChild(challengeCard(c)); });
+          b.hints.forEach(function (h) { sec.appendChild(admin ? hostHintCard(h) : hintCard(h)); });
+          listEl.appendChild(sec);
+        });
+      }
+
+      function renderStatus() {
+        statusEl.textContent = "";
+        if (state.phase === "done") {
+          statusEl.appendChild(el("div", "msg", T.done(fmtTime(state.countStartsAt))));
+          statusEl.appendChild(el("div", "sub", T.doneSub));
+          return;
+        }
+        var left = new Date(state.nextReleaseAt).getTime() - (Date.now() + skew);
+        var next = fmtTime(state.nextReleaseAt);
+        statusEl.appendChild(state.phase === "before" ? el("div", "msg", T.before(next)) : el("div", "label", T.next));
+        statusEl.appendChild(el("div", "countdown", fmtLeft(left)));
+        statusEl.appendChild(el("div", "sub", T.releaseAt(next)));
+        if (left <= 0 && !refetching) load();
+      }
+
+      var debugOpen = false;
+      // Host data (budget, full schedule, lock words) is only fetched while host mode is on.
+      var hostData = null;
+      var debugEl = document.getElementById("debug");
+
+      function dbgLine(parent, cls, parts) {
+        var line = el("div", cls);
+        line.appendChild(rich(parts));
+        parent.appendChild(line);
+        return line;
+      }
+
+      function renderDebug() {
+        debugEl.hidden = !debugOpen;
+        if (!debugOpen) return;
+        debugEl.textContent = "";
+        debugEl.appendChild(el("h2", null, T.dbgTitle));
+        var admin = hostData;
+        if (!admin) {
+          debugEl.appendChild(el("div", "dbg-need", T.dbgLoading));
+          return;
+        }
+        var b = admin.budget;
+        if (!b.budgetOk) console.warn("[tg] tree budget mismatch", b);
+        debugEl.appendChild(el("h3", null, T.dbgBudget));
+        dbgLine(debugEl, "dbg-budget", [
+          T.dbgTotal + " ", [b.totalTrees], " = ",
+          [b.huntTrees], " " + T.dbgHidden + " [",
+          [b.hintedTrees], " " + T.dbgHinted + " (" + b.regularHints + "×1 + " + b.bonusHints + "×2 BONUS) + ",
+          [b.randomTrees], " " + T.dbgScattered + "] + ",
+          [b.challengeTrees], " " + T.dbgChallenges + " + ",
+          [b.gameTrees], " " + T.dbgGames + " + ",
+          [b.reserveTrees], " " + T.dbgReserve
+        ]);
+        var sum = b.huntTrees + b.challengeTrees + b.gameTrees + b.reserveTrees;
+        var expr = [b.huntTrees, b.challengeTrees, b.gameTrees, b.reserveTrees].join(" + ");
+        debugEl.appendChild(el("div", "dbg-ok " + (b.budgetOk ? "good" : "bad"), b.budgetOk ? T.dbgOk : T.dbgBad(expr, sum, b.totalTrees)));
+        debugEl.appendChild(el("h3", null, T.dbgSchedule));
+        admin.schedule.forEach(function (s) {
+          var row = el("div", "dbg-slot" + (s.released ? " done" : ""));
+          row.appendChild(el("div", "dbg-slot-head", s.slot + " · " + (s.released ? "✅ " + T.dbgReleased : "⏳ " + T.dbgPending)));
+          s.challenges.forEach(function (c) {
+            var item = el("div", "dbg-item dbg-challenge");
+            item.appendChild(el("div", "dbg-id", "🏆 " + c.id + " · 🎄×" + c.trees + " · " + T.winnersTag(c.winners || 1)));
+            item.appendChild(el("div", "dbg-text", localized(c)));
+            row.appendChild(item);
+          });
+          s.hints.forEach(function (h) {
+            var item = el("div", "dbg-item");
+            item.appendChild(el("div", "dbg-id", h.id + " · " + T.treeTag(h.trees)));
+            if (h.lock) item.appendChild(el("div", "dbg-lock", "🔤 " + h.lock.scrambled + " → " + h.lock.answers.join(" / ")));
+            item.appendChild(el("div", "dbg-text", localized(h) || T.hostEmpty));
+            row.appendChild(item);
+          });
+          debugEl.appendChild(row);
+        });
+      }
+
+      function loadHost() {
+        return fetch(hostApi, { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (data) {
+            if (!debugOpen) return;
+            hostData = data;
+            renderAll();
+          })
+          .catch(function () { errEl.style.display = "block"; });
+      }
+
+      function toggleDebug() {
+        debugOpen = !debugOpen;
+        if (!debugOpen) hostData = null;
+        renderAll();
+        if (debugOpen) {
+          loadHost();
+          debugEl.scrollIntoView({ block: "start" });
+        }
+      }
+
+      function renderAll() {
+        renderStatic();
+        if (!state) return renderDebug();
+        renderBrief();
+        renderProgress();
+        renderList();
+        renderStatus();
+        renderClock();
+        renderDebug();
+      }
+
+      function setLang(next) {
+        if (!I18N[next] || next === lang) return;
+        lang = next;
+        T = I18N[lang];
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        renderAll();
+      }
+
+      function load() {
+        refetching = true;
+        return fetch(api, { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (data) {
+            state = data;
+            skew = new Date(data.now).getTime() - Date.now();
+            errEl.style.display = "none";
+            renderAll();
+            if (debugOpen) loadHost();
+          })
+          .catch(function () { errEl.style.display = "block"; })
+          .then(function () { setTimeout(function () { refetching = false; }, 3000); });
+      }
+
+      document.querySelectorAll(".seg button").forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+      });
+      var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+      document.addEventListener("keydown", function (e) {
+        var mod = isMac ? e.metaKey : e.ctrlKey;
+        if (mod && e.shiftKey && (e.code === "KeyI" || e.key === "I" || e.key === "i")) {
+          e.preventDefault();
+          toggleDebug();
+        }
+      });
+      // Fallback for phones and when the browser keeps Cmd/Ctrl+Shift+I for DevTools.
+      var stampTaps = [];
+      document.querySelector(".stamp").addEventListener("click", function () {
+        var t = Date.now();
+        stampTaps = stampTaps.filter(function (x) { return t - x < 2000; }).concat(t);
+        if (stampTaps.length >= 5) {
+          stampTaps = [];
+          toggleDebug();
+        }
+      });
+      renderStatic();
+      setInterval(function () { if (state) { renderStatus(); renderClock(); } }, 1000);
+      setInterval(load, 30000);
+      window.addEventListener("focus", load);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
+      load();
+    })();
+  </script>
+</body>
+</html>

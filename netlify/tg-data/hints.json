@@ -1,0 +1,351 @@
+{
+  "date": "2026-11-27",
+  "utcOffset": "-08:00",
+  "countStartsAt": "22:00",
+  "totalTrees": 108,
+  "reserveTrees": 9,
+  "huntTrees": 60,
+  "games": {
+    "count": 2,
+    "treesPerWinner": 2,
+    "gameTrees": 24
+  },
+  "hints": [
+    {
+      "id": "H01",
+      "slot": "17:00",
+      "trees": 1,
+      "text": "大門口角落",
+      "textEn": "Corner by the front door"
+    },
+    {
+      "id": "H02",
+      "slot": "17:00",
+      "trees": 1,
+      "text": "客廳茶几翻開的角落",
+      "textEn": "Under the flip-up corner of the living room coffee table"
+    },
+    {
+      "id": "H03",
+      "slot": "17:20",
+      "trees": 2,
+      "text": "最高的遙控器盒子裡",
+      "textEn": "Inside the tallest remote-control box",
+      "lock": {
+        "scrambled": "RUYTKE",
+        "answers": [
+          "TURKEY"
+        ]
+      }
+    },
+    {
+      "id": "H04",
+      "slot": "17:20",
+      "trees": 1,
+      "text": "貓糧蓋子上",
+      "textEn": "On top of the cat food lid"
+    },
+    {
+      "id": "H05",
+      "slot": "17:40",
+      "trees": 1,
+      "text": "貓爬架的最高處",
+      "textEn": "At the very top of the cat tree"
+    },
+    {
+      "id": "H06",
+      "slot": "17:40",
+      "trees": 2,
+      "text": "客廳電視櫃底",
+      "textEn": "Under the living room TV cabinet",
+      "lock": {
+        "scrambled": "VARGY",
+        "answers": [
+          "GRAVY"
+        ]
+      }
+    },
+    {
+      "id": "H07",
+      "slot": "18:00",
+      "trees": 1,
+      "text": "門口護身符畫框上",
+      "textEn": "On the amulet picture frame by the entrance"
+    },
+    {
+      "id": "H08",
+      "slot": "18:00",
+      "trees": 1,
+      "text": "廚房刨冰機附近",
+      "textEn": "Near the shaved ice machine in the kitchen"
+    },
+    {
+      "id": "H09",
+      "slot": "18:20",
+      "trees": 2,
+      "text": "客廳貓爬架貓屋裡側",
+      "textEn": "Inside the cat house on the living room cat tree",
+      "lock": {
+        "scrambled": "TASEF",
+        "answers": [
+          "FEAST"
+        ]
+      }
+    },
+    {
+      "id": "H10",
+      "slot": "18:20",
+      "trees": 1,
+      "text": "冰箱飲料架上",
+      "textEn": "On the drink shelf in the fridge"
+    },
+    {
+      "id": "H11",
+      "slot": "18:40",
+      "trees": 1,
+      "text": "廚房酒櫃內側",
+      "textEn": "Inside the kitchen wine cabinet"
+    },
+    {
+      "id": "H12",
+      "slot": "18:40",
+      "trees": 2,
+      "text": "客廳聖誕帽下的小驚喜",
+      "textEn": "A little surprise under the Santa hat in the living room",
+      "lock": {
+        "scrambled": "MUNTAU",
+        "answers": [
+          "AUTUMN"
+        ]
+      }
+    },
+    {
+      "id": "H13",
+      "slot": "19:00",
+      "trees": 1,
+      "text": "廁所門的Hinge上",
+      "textEn": "On the bathroom door hinge"
+    },
+    {
+      "id": "H14",
+      "slot": "19:00",
+      "trees": 1,
+      "text": "廚房餐邊櫃WiFi附近",
+      "textEn": "Near the WiFi router on the kitchen sideboard"
+    },
+    {
+      "id": "H15",
+      "slot": "19:20",
+      "trees": 2,
+      "text": "廁所小羊裡面",
+      "textEn": "Inside the little sheep in the bathroom",
+      "lock": {
+        "scrambled": "KMPNIUP",
+        "answers": [
+          "PUMPKIN"
+        ]
+      }
+    },
+    {
+      "id": "H16",
+      "slot": "19:20",
+      "trees": 1,
+      "text": "餐邊櫃上面放玻璃杯的角落",
+      "textEn": "On the sideboard, in the corner with the glasses"
+    },
+    {
+      "id": "H17",
+      "slot": "19:40",
+      "trees": 1,
+      "text": "廚房餐邊櫃咖啡機上",
+      "textEn": "On the coffee machine on the kitchen sideboard"
+    },
+    {
+      "id": "H18",
+      "slot": "19:40",
+      "trees": 2,
+      "text": "雪花聖誕襪裡",
+      "textEn": "Inside the snowflake Christmas stocking",
+      "lock": {
+        "scrambled": "LIMYAF",
+        "answers": [
+          "FAMILY"
+        ]
+      }
+    },
+    {
+      "id": "H19",
+      "slot": "20:00",
+      "trees": 1,
+      "text": "餐廳蘭花盆裡",
+      "textEn": "In the orchid pot in the dining room"
+    },
+    {
+      "id": "H20",
+      "slot": "20:00",
+      "trees": 1,
+      "text": "廚房微波爐附近",
+      "textEn": "Near the kitchen microwave"
+    },
+    {
+      "id": "H21",
+      "slot": "20:20",
+      "trees": 2,
+      "text": "餐廳壁爐架的塑料杯子下",
+      "textEn": "Under the plastic cup on the dining room mantel",
+      "lock": {
+        "scrambled": "TSVHAER",
+        "answers": [
+          "HARVEST"
+        ]
+      }
+    },
+    {
+      "id": "H22",
+      "slot": "20:20",
+      "trees": 1,
+      "text": "餐廳 Game Board 上面",
+      "textEn": "On the game board in the dining room"
+    },
+    {
+      "id": "H23",
+      "slot": "20:40",
+      "trees": 1,
+      "text": "餐廳音響soundbar 後面",
+      "textEn": "Behind the soundbar in the dining room"
+    },
+    {
+      "id": "H24",
+      "slot": "20:40",
+      "trees": 2,
+      "text": "餐廳音響subwoofer電源",
+      "textEn": "By the subwoofer power plug in the dining room",
+      "lock": {
+        "scrambled": "FUNGSTIF",
+        "answers": [
+          "STUFFING"
+        ]
+      }
+    },
+    {
+      "id": "H25",
+      "slot": "21:00",
+      "trees": 1,
+      "text": "浴室窗口",
+      "textEn": "At the bathroom window"
+    },
+    {
+      "id": "H26",
+      "slot": "21:00",
+      "trees": 1,
+      "text": "餐邊櫃放餐具的抽屜",
+      "textEn": "In the sideboard drawer with the cutlery"
+    },
+    {
+      "id": "H27",
+      "slot": "21:20",
+      "trees": 2,
+      "text": "客廳沙發展示架上的木盒子旁",
+      "textEn": "Next to the wooden box on the display shelf by the living room sofa",
+      "lock": {
+        "scrambled": "FLUTAGER",
+        "answers": [
+          "GRATEFUL"
+        ]
+      }
+    },
+    {
+      "id": "H28",
+      "slot": "21:20",
+      "trees": 1,
+      "text": "餐廳地燈底座上",
+      "textEn": "On the base of the floor lamp in the dining room"
+    },
+    {
+      "id": "H29",
+      "slot": "21:40",
+      "trees": 1,
+      "text": "餐廳拉門的角落",
+      "textEn": "In the corner by the dining room sliding door"
+    },
+    {
+      "id": "H30",
+      "slot": "21:40",
+      "trees": 2,
+      "text": "廚房水果盆裡",
+      "textEn": "In the kitchen fruit bowl",
+      "lock": {
+        "scrambled": "YRRBNECAR",
+        "answers": [
+          "CRANBERRY"
+        ]
+      }
+    },
+    {
+      "id": "S01",
+      "slot": "spare",
+      "trees": 1,
+      "text": "範例備用提示 1：請替換成真正的提示文字"
+    },
+    {
+      "id": "S02",
+      "slot": "spare",
+      "trees": 1,
+      "text": "範例備用提示 2：請替換成真正的提示文字"
+    },
+    {
+      "id": "S03",
+      "slot": "spare",
+      "trees": 1,
+      "text": "範例備用提示 3：請替換成真正的提示文字"
+    },
+    {
+      "id": "S04",
+      "slot": "spare",
+      "trees": 1,
+      "text": "範例備用提示 4：請替換成真正的提示文字"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "C01",
+      "slot": "18:00",
+      "trees": 1,
+      "winners": 3,
+      "text": "大聲讚美 Beverly 讓所有人都聽到 特別是 Ewing，成功後私下找 Ewing 拿（僅限前三個）",
+      "textEn": "Loudly compliment Beverly so everyone hears, especially Ewing. Once done, quietly find Ewing to collect (first 3 only)"
+    },
+    {
+      "id": "C02",
+      "slot": "18:40",
+      "trees": 1,
+      "winners": 3,
+      "text": "講個笑話讓大家笑一笑，成功後私下找 Ewing 拿（僅限前三個）",
+      "textEn": "Tell a joke that makes everyone laugh. Once done, quietly find Ewing to collect (first 3 only)"
+    },
+    {
+      "id": "C03",
+      "slot": "19:20",
+      "trees": 1,
+      "winners": 3,
+      "text": "脫掉外套到後院去走一走跟大家說 “加州冬天也不是太冷啊”，成功後私下找 Ewing 拿（僅限前三個）",
+      "textEn": "Take off your jacket, take a walk in the backyard and tell everyone \"California winters aren't that cold anyway\". Once done, quietly find Ewing to collect (first 3 only)"
+    },
+    {
+      "id": "C04",
+      "slot": "20:00",
+      "trees": 1,
+      "winners": 3,
+      "text": "在晚點的動作傳聲遊戲裡 有一局故意不動作 裝作在思考的樣子把時間消耗完，成功後私下找 Ewing 拿（僅限前三個）",
+      "textEn": "In the charades game later, deliberately don't act for one round: look like you're thinking until time runs out. Once done, quietly find Ewing to collect (first 3 only)"
+    },
+    {
+      "id": "C05",
+      "slot": "21:20",
+      "trees": 1,
+      "winners": 3,
+      "text": "晚點在拍照遊戲中故意被拍到扮鬼臉的樣子 並讓大家發現，成功後私下找 Ewing 拿（僅限前三個）",
+      "textEn": "In the photo game later, deliberately get caught on camera pulling a funny face, and make sure everyone notices. Once done, quietly find Ewing to collect (first 3 only)"
+    }
+  ]
+}
