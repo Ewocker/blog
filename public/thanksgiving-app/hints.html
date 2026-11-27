@@ -402,7 +402,7 @@
       function saveUnlock(id, body) {
         try { localStorage.setItem(UNLOCK_PREFIX + id, JSON.stringify({ text: body.text, textEn: body.textEn })); } catch (e) {}
       }
-      var lang = qs.get("lang") || storedLang() || (/^zh/i.test(navigator.language || "") ? "zh" : "en");
+      var lang = qs.get("lang") || storedLang() || "zh";
       if (!I18N[lang]) lang = "zh";
       var T = I18N[lang];
 
