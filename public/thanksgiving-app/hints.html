@@ -69,6 +69,8 @@
     }
     .card h2 { margin: 0 0 10px; font-size: 1rem; color: var(--gold); letter-spacing: .08em; }
 
+    .intro h2 { margin: 0 0 6px; font-size: 1.35rem; color: var(--gold); letter-spacing: .04em; }
+    .intro p { margin: 0; line-height: 1.6; }
     .target { display: flex; gap: 14px; align-items: center; }
     .target img {
       width: 128px; height: 128px; object-fit: cover; flex: none;
@@ -205,18 +207,22 @@
     <div class="preview" id="preview" data-i18n="preview"></div>
     <section class="card debug" id="debug" hidden></section>
 
-    <section class="card brief" id="brief" hidden>
-      <h2 data-i18n="briefTitle"></h2>
-      <ul id="briefList"></ul>
+    <section class="card intro">
+      <h2 data-i18n="introTitle"></h2>
+      <p data-i18n="introText"></p>
+    </section>
+
+    <section class="card target">
+      <img src="/thanksgiving-app/tree.jpg" id="treeImg" width="564" height="576" />
+      <div class="cap"><span data-i18n="treeCaption"></span><small data-i18n="treeDetail"></small></div>
     </section>
 
     <div class="layout">
       <aside>
-        <section class="card target">
-          <img src="/thanksgiving-app/tree.jpg" id="treeImg" width="564" height="576" />
-          <div class="cap"><span data-i18n="treeCaption"></span><small data-i18n="treeDetail"></small></div>
+        <section class="card brief" id="brief" hidden>
+          <h2 data-i18n="briefTitle"></h2>
+          <ul id="briefList"></ul>
         </section>
-
       </aside>
 
       <div>
@@ -250,6 +256,8 @@
           stamp: "機密",
           preview: "預覽模式 - 時間已模擬",
           treeAlt: "綠色小聖誕樹，頂端有黃色星星",
+          introTitle: "🦃 感恩節秘密尋寶遊戲",
+          introText: "今晚家裡藏了很多小聖誕樹。偷偷找、偷偷收進口袋，跟著定時釋出的提示和挑戰收集越多越好，22:00 清點，前三名有獎品。別讓其他人發現你在玩！",
           treeCaption: "要找的就是這個 🎄",
           treeDetail: "綠色小樹 · 頂端黃色星星",
           briefTitle: "📋 任務簡報",
@@ -320,6 +328,8 @@
           stamp: "CLASSIFIED",
           preview: "Preview mode - simulated time",
           treeAlt: "Small green Christmas tree with a yellow star on top",
+          introTitle: "🦃 Thanksgiving Secret Hunt",
+          introText: "Mini Christmas trees are hidden all over the house tonight. Find them quietly, pocket them quietly, and use the timed hints and challenges to collect as many as you can. Count is at 22:00 and the top 3 win prizes. Don't let anyone catch you playing!",
           treeCaption: "This is what you're hunting 🎄",
           treeDetail: "Small green tree · yellow star on top",
           briefTitle: "📋 Mission Briefing",
