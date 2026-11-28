@@ -793,6 +793,7 @@
         }
       });
       renderStatic();
+      if (qs.has("debug")) toggleDebug();
       setInterval(function () { if (state) { renderStatus(); renderClock(); } }, 1000);
       setInterval(load, 30000);
       window.addEventListener("focus", load);

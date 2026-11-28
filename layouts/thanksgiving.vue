@@ -9,6 +9,7 @@ onMounted(() => {
     const value = route.query[name]
     if (typeof value === 'string' && value) params.set(name, value)
   }
+  if ('debug' in route.query) params.set('debug', '')
   const query = params.toString()
   src.value = `/thanksgiving-app/hints.html${query ? `?${query}` : ''}`
 })
