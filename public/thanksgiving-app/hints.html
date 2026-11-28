@@ -263,7 +263,7 @@
           preview: "預覽模式 - 時間已模擬",
           treeAlt: "綠色小聖誕樹，頂端有黃色星星",
           introTitle: "🦃 感恩節秘密尋寶遊戲",
-          introText: "今晚家裡藏了很多小聖誕樹。偷偷找、偷偷收進口袋，跟著定時釋出的提示和挑戰收集越多越好，22:00 清點，前三名有獎品。別讓其他人發現你在玩！",
+          introText: "今晚家裡藏了很多小聖誕樹。每個人都有一個小袋子：偷偷找、偷偷收進袋子，跟著定時釋出的提示和挑戰收集越多越好，22:00 清點，前三名有獎品。別讓其他人發現你在玩！",
           treeCaption: "要找的就是這個 🎄",
           treeDetail: "綠色小樹 · 頂端黃色星星",
           briefTitle: "📋 任務簡報",
@@ -306,7 +306,7 @@
               i.totalChallenges && ["🏆", ["晚上會陸續公開 ", [i.totalChallenges], " 個挑戰"].concat(i.winnersPerChallenge && i.treesPerChallenge ? ["，每個挑戰前 ", [i.winnersPerChallenge], " 位完成者各得 ", [i.treesPerChallenge], " 棵"] : ["，名額與棵數見挑戰卡片"])],
               i.games && i.games.count && ["🎲", ["今晚 ", [i.games.count], " 個小遊戲，獲勝隊伍每人得 ", [i.games.treesPerWinner], " 棵，由主人頒發；全部算進你的總數"]],
               ["🥇", [[i.countStartsAt.time], " 開始清點，總數前三名有獎品"]],
-              ["🤫", ["找到就偷偷收進口袋"]]
+              ["👝", ["每個人都有一個小袋子，找到的樹偷偷收進袋子裡，22:00 帶袋子來清點"]]
             ].filter(Boolean);
           },
           dbgTitle: "🛠 主人除錯面板",
@@ -335,7 +335,7 @@
           preview: "Preview mode - simulated time",
           treeAlt: "Small green Christmas tree with a yellow star on top",
           introTitle: "🦃 Thanksgiving Secret Hunt",
-          introText: "Mini Christmas trees are hidden all over the house tonight. Find them quietly, pocket them quietly, and use the timed hints and challenges to collect as many as you can. Count is at 22:00 and the top 3 win prizes. Don't let anyone catch you playing!",
+          introText: "Mini Christmas trees are hidden all over the house tonight. Everyone has a small bag: find trees quietly, slip them into your bag, and use the timed hints and challenges to collect as many as you can. Count is at 22:00 and the top 3 win prizes. Don't let anyone catch you playing!",
           treeCaption: "This is what you're hunting 🎄",
           treeDetail: "Small green tree · yellow star on top",
           briefTitle: "📋 Mission Briefing",
@@ -378,7 +378,7 @@
               i.totalChallenges && ["🏆", [[i.totalChallenges], " challenges drop through the evening"].concat(i.winnersPerChallenge && i.treesPerChallenge ? ["; the first ", [i.winnersPerChallenge], " to finish each one get ", [i.treesPerChallenge], " trees each"] : ["; see each card for the reward"])],
               i.games && i.games.count && ["🎲", [[i.games.count], " party games tonight: each winning team member gets ", [i.games.treesPerWinner], " trees from the host, all counting toward your total"]],
               ["🥇", ["Count starts at ", [i.countStartsAt.time], ". Top 3 totals win prizes"]],
-              ["🤫", ["Pocket them quietly"]]
+              ["👝", ["Everyone has a small bag: slip the trees you find into it quietly, and bring it to the 22:00 count"]]
             ].filter(Boolean);
           },
           dbgTitle: "🛠 Host debug panel",
